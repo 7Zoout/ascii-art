@@ -4,7 +4,7 @@
 
 一个小光点 → 长成一朵 3D 的粉色花 → 盛开 → 一边旋转一边被风吹散成字符粒子 → 循环。
 
-<p align="center"><img src="demo.gif" alt="bloom 动画演示" width="600"></p>
+<p align="center"><img src="bloom.gif" alt="bloom 动画演示" width="600"></p>
 
 ## 运行
 
