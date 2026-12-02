@@ -584,12 +584,8 @@ async fn main() {
         if shot_mode {
             while let Some(&s) = shots.first() {
                 if prev_clock < s && clock >= s {
-                    // 读回的帧缓冲是上下颠倒的，翻转后再保存
-                    let mut img = get_screen_data();
-                    let row = img.width as usize * 4;
-                    let flipped: Vec<u8> = img.bytes.chunks(row).rev().flatten().copied().collect();
-                    img.bytes = flipped;
-                    img.export_png(&format!("shot_{:05.2}.png", s));
+                    // macroquad 读回的画面方向本来就是正的，直接保存（不要再翻转）
+                    get_screen_data().export_png(&format!("shot_{:05.2}.png", s));
                     shots.remove(0);
                 } else {
                     break;
