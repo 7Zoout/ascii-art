@@ -1,30 +1,33 @@
-# Bloom 🌸
+# ASCII Art
 
-用 Rust + [macroquad](https://github.com/not-fl3/macroquad) 写的 ASCII 字符花朵动画：
+用代码画的 ASCII 字符动画合集，Rust + [macroquad](https://github.com/not-fl3/macroquad)。
 
-一个小光点 → 长成一朵 3D 的粉色花 → 盛开 → 一边旋转一边被风吹散成字符粒子 → 循环。
+## 作品
+
+| 名字 | 说明 |
+|---|---|
+| [bloom](bloom/) 🌸 | 一朵 3D 的粉色花，从一个光点长大、盛开，再一边旋转一边被风吹散成字符 |
 
 ## 运行
 
-```bash
-cargo run --release
-```
-
-| 按键 | 作用 |
-|---|---|
-| Space | 暂停 / 继续 |
-| R | 重新开始（换一朵新花） |
-| Esc | 退出 |
-
-截图模式：在指定秒数保存 PNG 后退出
+在仓库根目录：
 
 ```bash
-cargo run --release -- --shots 3,6.5,10
+cargo run --release -p bloom
 ```
 
-## 原理
+或者进到某个动画的目录里 `cargo run --release`。
 
-1. 用参数方程生成多层花瓣 + 花蕊组成的 3D 花。
-2. 每帧旋转、透视投影到字符网格（带深度缓冲）。
-3. half-Lambert 光照算亮度，亮度映射到字符 `.,:-=+*oxaO#%&@`，颜色用真彩色。
-4. 消散时每个点按固定顺序脱落，带着旋转速度变成粒子，被风和湍流吹走。
+## 新增一个动画
+
+```bash
+cargo new <名字>
+```
+
+然后：
+
+1. 在根目录 `Cargo.toml` 的 `members` 里加上 `"<名字>"`。
+2. 在 `<名字>/Cargo.toml` 的 `[dependencies]` 里写 `macroquad.workspace = true`。
+3. 在上面的作品表里加一行。
+
+所有动画共用一个 `target/` 编译目录，依赖只编译一次。

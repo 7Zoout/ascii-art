@@ -1,2 +1,5 @@
-/target
+target/
 *.png
+
+# 本地练习项目，不放进仓库
+/hello/

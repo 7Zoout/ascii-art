@@ -1,9 +1,11 @@
-[package]
-name = "bloom"
-version = "0.1.0"
-edition = "2021"
+# 所有 ASCII 动画放在同一个 workspace 里，每个动画是一个子目录（一个独立的程序）。
+# 新增动画：cargo new <名字>，再把名字加进下面的 members。
+[workspace]
+resolver = "2"
+members = ["bloom"]
 
-[dependencies]
+# 各个动画共用的依赖版本，在子项目里写 `macroquad.workspace = true` 即可
+[workspace.dependencies]
 macroquad = "0.4"
 
 # 调试模式下也做一定优化，否则动画会卡
