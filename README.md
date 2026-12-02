@@ -2,6 +2,8 @@
 
 用代码画的 ASCII 字符动画合集，Rust + [macroquad](https://github.com/not-fl3/macroquad)。
 
+<p align="center"><img src="bloom/demo.gif" alt="bloom 动画演示" width="600"></p>
+
 ## 作品
 
 | 名字 | 说明 |
